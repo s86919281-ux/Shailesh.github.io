@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PANTHER Rude Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage"> 
+  <div class="login-box">
+    <h2>PANTHER CHAT LOGIN</h2>
+    <input type="text" id="userId" placeholder="USERNAME (ALL CAPS)">
+    <input type="password" id="password" placeholder="PASSWORD">
+    <button onclick="checkPassword()" class="animate-pulse">LOGIN</button>
+    <p class="forgot animate-wiggle" onclick="forgotPassword()">Forgot Password?</p>
+  </div>
+</div>
+
+<!-- CHAT PAGE -->
+<div class="chat-page" id="chatPage" style="display:none;">
+  <div class="contacts-panel">
+    <h3>CONTACTS</h3>
+    <ul id="contactsList"></ul>
+  </div>
+  <div class="chat-panel">
+    <div class="chat-header" id="chatHeader">Select a Contact</div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="sendMessage(event)" class="animate-scaleUp">
+      <button onclick="sendMessage()" class="animate-pulse">SEND</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
